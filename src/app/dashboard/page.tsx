@@ -31,6 +31,12 @@ import {
 } from '../../components/DashboardCards';
 import { mockDb } from '../../database/mockDb';
 import { greenshiftTranslations } from '../../data/greenshiftTranslations';
+import dynamic from 'next/dynamic';
+
+const FarmerNetworkMap = dynamic(
+  () => import('../../components/dashboard/FarmerNetworkMap'),
+  { ssr: false, loading: () => <div className="h-[500px] w-full bg-stone-50 animate-pulse rounded-2xl flex items-center justify-center text-stone-500 font-bold border border-emerald-800/10">Loading Farmer Network...</div> }
+);
 
 
 export default function DashboardPage() {
@@ -335,6 +341,11 @@ export default function DashboardPage() {
         <FarmActivitiesWidget />
         <ExpertsBlogsWidget />
         <CropPlannerWidget />
+      </div>
+
+      {/* Real-time Farmer Network Map */}
+      <div className="pt-4">
+        <FarmerNetworkMap />
       </div>
     </div>
   );
